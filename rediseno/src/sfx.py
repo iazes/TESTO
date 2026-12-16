@@ -34,8 +34,8 @@ CH=dict(D=(38,[57,61,64,66]),B=(35,[57,59,62,66]),G=(31,[55,59,62,66]),A=(33,[57
 INK=[62,66,69,74]
 for i,m in enumerate(INK):add(mus,mallet(m),.15+i*Q/2,.2,-.5+i*.33);add(mus,keys(m,2.2,.5),.15+i*Q/2,.1,-.5+i*.33)
 for m in(50,57,62):add(mus,pad(m,3.6),0,.045)
-for b,c in enumerate('DBGADBGADGA'):
-    t=G0+b*BAR;L=BAR if b<10 else 2*Q;root,vo=CH[c]
+for b,c in enumerate('DBGADBGADBGA'):
+    t=G0+b*BAR;L=BAR if b<11 else 2*Q;root,vo=CH[c]
     for i,m in enumerate(vo):add(mus,pad(m,L+.8),t,.034,-.4+i*.27);add(mus,keys(m),t+i*.018,.085,-.35+i*.23)
     if L==BAR:
         for i,m in enumerate(vo[1:]):add(mus,keys(m,1.6,.5),t+2.5*Q+i*.012,.05,.3-i*.2)
@@ -49,7 +49,7 @@ for b,c in enumerate('DBGADBGADGA'):
             add(mus,paper(),t+(k+.5)*Q,.07,.25)
 # a simple tune enters with the product comparison
 for bt,m in((0,78),(1.5,76),(2,74),(4,71),(5.5,74),(6,73),(8,69),(9.5,71),(10,74),(12,78),(13.5,76),(14,74),(16,74)):add(mus,keys(m,2,.7),G0+5*BAR+bt*Q,.085,.1)
-E=G0+10*BAR+2*Q
+E=G0+11*BAR+2*Q
 for i,m in enumerate((38,50,57,62,66,69,74)):add(mus,keys(m,2.9,.6),E+i*.045,.12,-.3+i*.1);add(mus,pad(m,2.9),E,.03)
 n=0
 while (t:=G0+n*60/140)<17.6:
