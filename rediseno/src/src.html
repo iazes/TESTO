@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Riso Ibérica: propuesta de rediseño (concepto)</title>
+<style>
+@font-face{font-family:Archivo;src:url(data:font/woff2;base64,__FONT__) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+:root{--v:#703e9b;--vd:#2c1442;--ink:#211a29;--mut:#625a6b;--cool:#e8edf3;--line:#ccd3dd;--c:#00a0dc;--m:#e2127f;--y:#ffd800}
+*{box-sizing:border-box;margin:0}html{scroll-padding-top:84px}
+body{font:400 18px/1.55 Archivo,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}.w{max-width:1480px;margin:auto;padding:0 48px}
+header{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:36px;height:84px}
+.brand{font-weight:800;font-stretch:118%;font-size:23px;color:var(--v);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:32px}nav a,.lang{text-decoration:none;font-weight:500;font-size:17px}nav a:hover{color:var(--v)}
+.btn{display:inline-block;background:var(--v);color:#fff;border:0;border-radius:4px;font:600 17px/1 Archivo;padding:17px 24px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--vd)}:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+h1,h2{font-weight:800;font-stretch:116%;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(52px,8.6vw,152px);color:var(--vd)}h2{font-size:clamp(36px,4.6vw,76px)}
+.hero{padding-top:64px}.hero .row{display:grid;grid-template-columns:1fr 430px;gap:60px;align-items:end}
+.hero p{font-size:21px;margin-bottom:24px}
+.stage{margin-top:52px;background:var(--cool);position:relative}.stage canvas{display:block;width:100%;height:400px}
+.meter{display:flex;justify-content:space-between;gap:24px;padding-top:16px;padding-bottom:16px;font-size:17px;color:var(--mut)}.meter b{color:var(--ink);font-variant-numeric:tabular-nums}
+section{padding:120px 0}
+.prod .top{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{font:600 17px Archivo;padding:13px 20px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:4px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--vd);color:#fff;border-color:var(--vd)}
+.m{display:grid;grid-template-columns:330px 1fr 130px;gap:28px;align-items:center;padding:23px 0;border-top:1px solid var(--line)}
+.m:last-child{border-bottom:1px solid var(--line)}.m strong{font-size:24px;font-weight:700;display:block;line-height:1.2}.m small{font-size:16px;color:var(--mut)}
+.bar{height:30px;display:flex;transform-origin:left;transition:width .5s cubic-bezier(.2,.8,.2,1)}.bar i{flex:1}.bar.k i{background:var(--ink)}
+.ppm{text-align:right;font-weight:800;font-size:32px;font-variant-numeric:tabular-nums}.ppm span{font-size:16px;font-weight:500;color:var(--mut)}
+.note{margin-top:20px;font-size:16px;color:var(--mut)}
+.cold{background:var(--vd);color:#fff}.cold .g{display:grid;grid-template-columns:1.1fr 1fr;gap:90px;align-items:center}.cold p{margin-top:26px;font-size:20px;max-width:34em;color:#e4d9ee}
+.cmp{display:grid;gap:40px}.cmp h3{font-size:20px;font-weight:600;margin-bottom:12px}.ln{display:flex;align-items:center;gap:16px;margin-top:8px;font-size:17px}.ln i{height:34px;display:block}.ln b{white-space:nowrap}
+.sec .g{display:grid;grid-template-columns:5fr 7fr;gap:80px}.sec ul{list-style:none;padding:0}.sec li{border-top:1px solid var(--line)}.sec li a{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:24px 0;text-decoration:none}.sec li a:hover b{color:var(--v)}.sec li b{font-size:23px;line-height:1.25}.sec li span{color:var(--mut)}
+.con{background:var(--cool)}.con .g{display:grid;grid-template-columns:1fr 1fr;gap:90px}.con p{margin-top:24px}.con .tel{font-size:40px;font-weight:800;color:var(--v);text-decoration:none;display:block;margin-top:24px}
+form{display:grid;gap:18px}label{font-weight:600;font-size:17px}input,textarea{width:100%;margin-top:7px;padding:15px;border:1px solid #8d93a0;border-radius:4px;font:400 18px Archivo;background:#fff}form .btn{justify-self:start}
+footer{padding:36px 0;font-size:16px;color:var(--mut)}footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+@media(max-width:900px){.w{padding:0 22px}nav,.lang{display:none}header .w{height:68px;gap:14px}.brand{font-size:19px}header .btn{padding:13px 15px;font-size:16px}
+.hero{padding-top:40px}.hero .row,.cold .g,.sec .g,.con .g{grid-template-columns:1fr;gap:34px}.hero p{font-size:19px}.stage{margin-top:34px}.stage canvas{height:250px}.meter{flex-direction:column;gap:2px}section{padding:76px 0}
+.prod .top{flex-direction:column;align-items:start;gap:24px}.m{grid-template-columns:1fr auto;gap:10px 16px}.bar-w{grid-column:1/-1;grid-row:2}.bar{height:20px}.sec li a{grid-template-columns:1fr;gap:4px}.con .tel{font-size:32px}}
+</style></head><body>
+<header><div class="w"><a class="brand" href="#top">Riso Ibérica</a><nav aria-label="Principal"><a href="#productos">Productos</a><a href="#tecnologia">Tecnología</a><a href="#sectores">Sectores</a><a href="#contacto">Soporte</a></nav><span class="lang">ES / PT</span><a class="btn" href="#contacto">Pedir una demo</a></div></header>
+<main id="top"><div class="hero"><div class="w row"><h1>Imprimir a color, en frío.</h1><div><p>Inyección de tinta sin tóner ni calor. Equipos de oficina, producción y duplicación para España y Portugal.</p><a class="btn" href="#productos">Comparar equipos</a></div></div>
+<div class="stage"><canvas id="cv" role="img" aria-label="Hojas en blanco pasan bajo cuatro cabezales fijos y salen impresas a color en una sola pasada"></canvas></div>
+<div class="w meter"><span>Así de rápido imprime una ComColor FT5430: <b>140 páginas por minuto</b></span><span>Hojas desde que abriste la página: <b id="n">0</b></span></div></div>
+<section class="prod" id="productos"><div class="w"><div class="top"><h2>Elige por velocidad</h2><div class="tabs" id="tabs"></div></div><div id="list"></div><p class="note">Velocidades máximas publicadas por RISO, en páginas por minuto.</p></div></section>
+<section class="cold" id="tecnologia"><div class="w g"><div><h2>Sin calor, la máquina gasta menos</h2><p>El tóner se fija con calor. La tinta Forcejet, de base aceite, se seca sola. El papel sigue un recorrido plano y pasa una única vez bajo cabezales fijos.</p></div>
+<div class="cmp"><div><h3>Consumo de energía</h3><div class="ln"><i style="width:68%;background:#8f7ba3"></i><b>Tóner</b></div><div class="ln"><i style="width:17.7%;background:var(--c)"></i><b>RISO, 74 % menos</b></div></div><div><h3>Coste por copia en color</h3><div class="ln"><i style="width:68%;background:#8f7ba3"></i><b>Tóner</b></div><div class="ln"><i style="width:20.4%;background:var(--y)"></i><b>RISO, 70 % menos</b></div></div><small style="font-size:16px;color:#cbbcd8">Datos de RISO frente a una copiadora de tóner de 55 ppm.</small></div></div></section>
+<section class="sec" id="sectores"><div class="w g"><h2>Para quien imprime mucho</h2><ul>
+<li><a href="#contacto"><b>Educación</b><span>Más de 1.000 centros docentes en España y Portugal ya trabajan con RISO.</span></a></li>
+<li><a href="#contacto"><b>Impresión profesional</b><span>Tiradas bajo demanda, ensobrado y encuadernación en línea.</span></a></li>
+<li><a href="#contacto"><b>Empresa</b><span>Control de usuarios, cuotas e informes de uso.</span></a></li>
+<li><a href="#contacto"><b>Administración pública</b><span>Muchos documentos, en formatos y papeles distintos.</span></a></li>
+<li><a href="#contacto"><b>Entidades sociales</b><span>Comunicación a color para socios y voluntarios.</span></a></li></ul></div></section>
+<section class="con" id="contacto"><div class="w g"><div><h2>Hablemos de tu volumen</h2><p>Para demos, drivers, guías de usuario o asistencia.</p><a class="tel" href="tel:+34934793750">934 793 750</a><p>Avda. les Garrigues 38-40, planta 2, local B1<br>08820 El Prat de Llobregat, Barcelona</p></div>
+<form onsubmit="return false"><label>Empresa o centro<input autocomplete="organization"></label><label>E-mail<input type="email" autocomplete="email"></label><label>¿Qué necesitas imprimir?<textarea rows="3"></textarea></label><button class="btn">Enviar consulta</button></form></div></section></main>
+<footer><div class="w"><span>Riso Ibérica S.A.</span><span>Propuesta de rediseño. Concepto no publicado, formulario sin envío.</span></div></footer>
+<script>
+const D={Oficina:[['ComColor FT5430 EII','Color, A3 y A4',140],['ComColor FT1430 Black','Blanco y negro, A3 y A4',140,1],['ComColor FT5230 EII','Color, A3 y A4',120],['ComColor FT5000 EII','Color, A4',100]],
+'Producción':[['VALEZUS T2200','Color, doble cara, dos motores',330],['ComColor GN9830 / GN7630','Cinco tintas, hasta 5.500 hojas',180],['VALEZUS T1200','Color, una cara, un motor',165]],
+'Duplicación':[['SJ9390','Monocromo, 600 x 600 ppp',200,1],['MH9350','Dos colores en una pasada',150,1],['SF9350 EII','Pantalla táctil y conexión de red',150,1],['SF5030 / SF5230 EII','A4 y B4, conexión USB',130,1]]};
+const tabs=document.getElementById('tabs'),list=document.getElementById('list');
+function show(k){[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
+list.innerHTML=D[k].map(([a,b,s,mono])=>`<div class="m"><div><strong>${a}</strong><small>${b}</small></div><div class="bar-w"><div class="bar ${mono?'k':''}" style="width:${s/3.3}%">${mono?'<i></i>':'<i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--ink)"></i>'}</div></div><div class="ppm">${s} <span>ppm</span></div></div>`).join('')}
+for(const k in D){const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);tabs.append(b)}show('Oficina');
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),INK=['#211a29','#00a0dc','#e2127f','#ffd800'];
+function art(k,ink,w,h){x.fillStyle=INK[ink];x.strokeStyle=INK[ink];const C=(a,b,r)=>{x.beginPath();x.arc(a*w,b*h,r*w,0,7);x.fill()};
+ if(k==0){if(ink==1)C(.38,.4,.27);if(ink==2)C(.62,.4,.27);if(ink==3)C(.5,.58,.27);if(!ink){x.fillRect(.1*w,.86*h,.8*w,.018*h);x.fillRect(.1*w,.9*h,.5*w,.018*h)}}
+ if(k==1){if(ink==3)x.fillRect(.08*w,.06*h,.84*w,.56*h);if(ink==2){x.beginPath();x.moveTo(.08*w,.62*h);x.lineTo(.5*w,.16*h);x.lineTo(.92*w,.62*h);x.fill()}if(ink==1)x.fillRect(.08*w,.42*h,.84*w,.2*h);if(!ink)for(let i=0;i<6;i++)x.fillRect(.08*w,(.68+i*.042)*h,(i%3==2?.5:.84)*w,.014*h)}
+ if(k==2){if(ink)for(let i=0;i<5;i++)x.fillRect((.1+i*.165)*w,(.75-[.3,.5,.4,.62,.55][i]*(1.15-ink*.25))*h,.13*w,[.3,.5,.4,.62,.55][i]*(1.15-ink*.25)*h);else{x.fillRect(.08*w,.75*h,.84*w,.01*h);for(let i=0;i<3;i++)x.fillRect(.08*w,(.81+i*.042)*h,.7*w,.014*h)}}
+ if(k==3){if(ink==1)x.fillRect(0,0,w,h*.5);if(ink==2)x.fillRect(0,h*.32,w,h*.4);if(ink==3)C(.5,.42,.3);if(!ink)for(let i=0;i<4;i++)x.fillRect(.1*w,(.78+i*.042)*h,(i==3?.4:.8)*w,.014*h)}}
+function draw(t){const W=cv.clientWidth,H=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);if(cv.width!=W*d||cv.height!=H*d){cv.width=W*d;cv.height=H*d}x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);
+ const h=H*.74,w=h/1.414,p=w*1.16,top=H*.15,pos=t*140/60,bx=i=>W*.42+i*w*.17;
+ x.fillStyle='#d7dee7';x.fillRect(0,H*.1,W,H*.84);
+ const f=pos-Math.floor(pos);for(let i=-1;i<W/p+1;i++){const X=(i+f)*p,id=((i-Math.floor(pos))%4+4)%4;
+  x.fillStyle='#b9c3cf';x.fillRect(X+4,top+5,w,h);x.globalCompositeOperation='source-over';x.fillStyle='#fff';x.fillRect(X,top,w,h);
+  for(const ink of [3,2,1,0]){const b=bx(ink);if(X+w<=b)continue;x.save();x.beginPath();x.rect(Math.max(X,b),top,X+w-Math.max(X,b),h);x.clip();x.translate(X,top);x.globalCompositeOperation='multiply';art(id,ink,w,h);x.restore()}}
+ for(let i=0;i<4;i++){const b=bx(i);x.fillStyle='#3a3144';x.fillRect(b-w*.05,0,w*.1,H);x.fillStyle=i?INK[i]:'#000';x.fillRect(b-w*.05,0,w*.1,H*.1);x.fillRect(b-w*.05,H*.94,w*.1,H*.06)}
+ document.getElementById('n').textContent=Math.floor(pos)}
+window.setT=t=>{window.F=1;draw(t)};const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function r(n){if(window.F)return;draw(still?2:n/1000);if(!still)requestAnimationFrame(r)})(0);
+</script></body></html>
