@@ -1,11 +1,11 @@
 from playwright.sync_api import sync_playwright
-U='file:///home/claude/zizzi/redesign-zizzi-pizza.html?ora=2026-12-17T18:40'
+U='file:///home/claude/zizzi/v2/v2.html?ora=2026-12-17T18:40'
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     for n,w,h in(('d',1920,1080),('l',1280,720),('m',390,844)):
         g=b.new_page(viewport={'width':w,'height':h});g.on('pageerror',lambda x:print('ERR',x));g.goto(U)
-        if n=='d':g.wait_for_timeout(900);g.screenshot(path='boc.png')
-        g.wait_for_selector('#boc',state='detached');g.add_style_tag(content='html{scroll-behavior:auto!important}');g.evaluate('setT(2)');H=g.evaluate('dy.offsetHeight-pin.offsetHeight')
+        pass
+        g.wait_for_timeout(500);g.add_style_tag(content='html{scroll-behavior:auto!important}');g.evaluate('setT(2)');H=g.evaluate('dy.offsetHeight-pin.offsetHeight')
         for i in range(4):g.evaluate(f'scrollTo(0,{H*i/3});setT(2)');g.screenshot(path=f'{n}{i}.png')
         print(n,g.evaluate('[document.documentElement.scrollWidth,innerWidth]'))
         if n=='l':continue

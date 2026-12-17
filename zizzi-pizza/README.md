@@ -6,4 +6,6 @@ Concept non pubblicato, realizzato il 17 dicembre 2026 a partire da <https://www
 - `redesign-zizzi-pizza.mp4`: il sito ripreso per intero, 62 secondi, senza audio.
 - `zizzi-pizza-concept.glb`: modello 3D di pizze, fritti e burger.
 
-Limiti: gli ordini restano nel browser che li crea, non c'è pagamento e l'area riservata non ha password. Clienti, incassi, 16 posti e 5 ordini ogni quarto d'ora sono inventati. Prezzi e ingredienti vengono dalla pagina menu del 17 dicembre 2026; le bibite sono una selezione. Da confermare con il locale: orari, aperture festive, zone, diametro di 33 cm (indicato su Instagram) e la possibilità di prenotare un tavolo.
+`index.html` è la versione rivista a mano. I file in `src/` generano la versione precedente, quindi non vanno usati per sovrascriverla.
+
+Limiti: gli ordini restano nella scheda del browser che li crea, non c'è pagamento e l'area riservata non ha password. Clienti, incassi, 16 posti e 5 ordini ogni quarto d'ora sono inventati. Prezzi e ingredienti vengono dalla pagina menu del 17 dicembre 2026; le bibite sono una selezione. Da confermare con il locale: orari, aperture festive, zone, diametro di 33 cm (indicato su Instagram) e la possibilità di prenotare un tavolo.

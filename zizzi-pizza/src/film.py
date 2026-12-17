@@ -1,7 +1,7 @@
 # One continuous take of the whole site. The page is stepped frame by frame, so the take can be rendered in parts that join without a visible cut.
 import sys,subprocess,os
 from playwright.sync_api import sync_playwright
-U='file:///home/claude/zizzi/redesign-zizzi-pizza.html?ora=2026-12-17T18:40';END=62.0
+U='file:///home/claude/zizzi/v2/v2.html?ora=2026-12-17T18:40';END=62.0
 def E(k):k=max(0,min(1,k));return k*k*k*(k*(6*k-15)+10)
 def bz(x):
   x=max(0,min(1,x));lo,hi=0,1
@@ -20,18 +20,13 @@ ACT=[(20.2,'#ml [data-add="margherita|24"]',0),(21.2,'#ml [data-add="bufala|33"]
 JS="""([sel,i])=>{let e=sel[0]=='T'?document.querySelector(`#bslots [data-t="${sel.slice(1)}"]`):document.querySelectorAll(sel)[i];return e}"""
 def run(a,b,out,st=None):
   with sync_playwright() as p:
-    br=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader']);g=br.new_page(viewport={'width':1920,'height':1080});g.on('pageerror',lambda e:print('ERR',e));g.goto(U);g.wait_for_selector('#boc',state='detached');g.evaluate(CUR);g.evaluate('setT(0)');H=g.evaluate('dy.offsetHeight-pin.offsetHeight')
-    if a==0:g.evaluate("(()=>{const b=document.createElement('button');b.id='boc';b.innerHTML=BOC;document.body.append(b)})()".replace('BOC',repr(BOC))+"")
+    br=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader']);g=br.new_page(viewport={'width':1920,'height':1080});g.on('pageerror',lambda e:print('ERR',e));g.goto(U);g.wait_for_timeout(500);g.evaluate(CUR);g.evaluate('setT(0)');H=g.evaluate('dy.offsetHeight-pin.offsetHeight')
     o=None if st else enc(out+'.tmp.mp4');k=0;pos=[1500,820];src=pos[:];tgt=None;t0=0;bo=False;vt=None;N=round(END*30)
     for n in range(round(a*30),N if b is None else round(b*30)):
       t=n/30
-      if a==0 and t<2.2:
-        q=bz((t-1.15)/.95);c=100*(1-E((t-.05)/1.0))
-        if q>=1:g.evaluate("document.getElementById('boc')?.remove()")
-        else:g.evaluate(f"(()=>{{const b=document.getElementById('boc');if(b){{b.style.setProperty('--c','{c}');b.style.setProperty('--a','{130*q}%');b.querySelector('text').style.opacity={max(0,1-max(0,t-1.15)/.25)}}}}})()")
       if not bo:
         if t<17:
-          y=H*max(0,min(1,(t-3.4)/13.2));u=max(0,min(1,(t-3.4)/13.2));y=H*(u+ .0*u);g.evaluate(f'scrollTo(0,{y});setT({t})')
+          y=H*max(0,min(1,(t-2.2)/14.4));u=max(0,min(1,(t-2.2)/14.4));y=H*(u+ .0*u);g.evaluate(f'scrollTo(0,{y});setT({t})')
         else:
           y=None
           for at,fr,to,d in MV:
